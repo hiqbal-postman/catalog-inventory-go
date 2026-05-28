@@ -1,0 +1,14 @@
+{
+  "workspace": {
+    "id": "98ccaa77-aa68-4847-a4b2-8f9642d53fde"
+  },
+  "entities": {
+    "collections": [
+      "../postman/collections/globex-catalog-inventory-dev - dev_55317668-3dc3ac17-5b86-4814-b8bf-03b6028c338f.postman_collection.json"
+    ],
+    "environments": [],
+    "specs": [],
+    "flows": [],
+    "globals": []
+  }
+}
