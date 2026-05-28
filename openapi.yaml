@@ -1,0 +1,186 @@
+openapi: "3.0.1"
+info:
+  title: "inventory"
+  description: "Inventory and product catalog API. Tracks SKUs, stock levels, and pricing."
+  version: "v1.0"
+servers:
+- url: "https://example.execute-api.us-east-1.amazonaws.com/{basePath}"
+  variables:
+    basePath:
+      default: "dev"
+paths:
+  /v1/products:
+    get:
+      operationId: "listProducts"
+      parameters:
+      - name: "category"
+        in: "query"
+        schema:
+          type: "string"
+      - name: "inStock"
+        in: "query"
+        schema:
+          type: "boolean"
+      responses:
+        "200":
+          description: "List of products"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductList"
+      x-amazon-apigateway-integration:
+        type: "mock"
+        passthroughBehavior: "when_no_match"
+        requestTemplates:
+          application/json: "{\"statusCode\": 200}"
+        responses:
+          default:
+            statusCode: "200"
+            responseTemplates:
+              application/json: "{\"products\":[{\"sku\":\"SKU-1\",\"name\":\"Widget\",\"price\":9.99,\"stock\":120}]}"
+    post:
+      operationId: "createProduct"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProductRequest"
+      responses:
+        "201":
+          description: "Product created"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "400":
+          description: "Validation failed"
+          content: {}
+        "409":
+          description: "SKU already exists"
+          content: {}
+      x-amazon-apigateway-integration:
+        type: "mock"
+        passthroughBehavior: "when_no_match"
+        requestTemplates:
+          application/json: "{\"statusCode\": 201}"
+        responses:
+          default:
+            statusCode: "201"
+            responseTemplates:
+              application/json: "{\"sku\":\"SKU-2\",\"name\":\"Gizmo\",\"price\":19.99,\"stock\":0}"
+  /v1/products/{sku}:
+    get:
+      operationId: "getProduct"
+      parameters:
+      - name: "sku"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+      responses:
+        "200":
+          description: "Product detail"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: "Not found"
+          content: {}
+      x-amazon-apigateway-integration:
+        type: "mock"
+        passthroughBehavior: "when_no_match"
+        requestTemplates:
+          application/json: "{\"statusCode\": 200}"
+        responses:
+          default:
+            statusCode: "200"
+            responseTemplates:
+              application/json: "{\"sku\":\"SKU-1\",\"name\":\"Widget\",\"price\":9.99,\"stock\":120,\"category\":\"hardware\"}"
+  /v1/products/{sku}/stock:
+    post:
+      operationId: "adjustStock"
+      parameters:
+      - name: "sku"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdjustStockRequest"
+      responses:
+        "200":
+          description: "Stock adjusted"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: "Not found"
+          content: {}
+        "409":
+          description: "Insufficient stock"
+          content: {}
+      x-amazon-apigateway-integration:
+        type: "mock"
+        passthroughBehavior: "when_no_match"
+        requestTemplates:
+          application/json: "{\"statusCode\": 200}"
+        responses:
+          default:
+            statusCode: "200"
+            responseTemplates:
+              application/json: "{\"sku\":\"SKU-1\",\"name\":\"Widget\",\"price\":9.99,\"stock\":118}"
+components:
+  schemas:
+    Product:
+      type: "object"
+      required: ["sku", "name", "price", "stock"]
+      properties:
+        sku:
+          type: "string"
+        name:
+          type: "string"
+        price:
+          type: "number"
+          format: "double"
+        stock:
+          type: "integer"
+        category:
+          type: "string"
+    ProductList:
+      type: "object"
+      required: ["products"]
+      properties:
+        products:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Product"
+    CreateProductRequest:
+      type: "object"
+      required: ["sku", "name", "price"]
+      properties:
+        sku:
+          type: "string"
+        name:
+          type: "string"
+        price:
+          type: "number"
+          format: "double"
+        category:
+          type: "string"
+    AdjustStockRequest:
+      type: "object"
+      required: ["delta"]
+      properties:
+        delta:
+          type: "integer"
+          description: "Positive to add stock, negative to remove."
+        reason:
+          type: "string"
+          enum: ["purchase", "sale", "shrinkage", "restock"]
