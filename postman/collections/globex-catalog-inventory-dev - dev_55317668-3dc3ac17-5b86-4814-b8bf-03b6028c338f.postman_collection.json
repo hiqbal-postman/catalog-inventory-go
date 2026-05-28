@@ -1,0 +1,588 @@
+{
+  "info": {
+    "_postman_id": "3dc3ac17-5b86-4814-b8bf-03b6028c338f",
+    "name": "globex-catalog-inventory-dev - dev",
+    "description": "Inventory and product catalog API. Tracks SKUs, stock levels, and pricing.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "get Product",
+      "id": "0308e313-33c8-4bd0-bdb6-53e7fcdab9b9",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/products/:sku",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "products",
+            ":sku"
+          ],
+          "variable": [
+            {
+              "id": "c51cb353-0b81-4b93-97cd-550280c50625",
+              "key": "sku",
+              "value": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "77d9fc21-91cf-46de-8e88-164705b0995c",
+          "name": "200 response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/products/:sku",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "products",
+                ":sku"
+              ],
+              "variable": [
+                {
+                  "key": "sku",
+                  "value": "string"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{\n  \"name\": \"string\",\n  \"price\": 9134.60157777771,\n  \"sku\": \"string\",\n  \"stock\": 4867,\n  \"category\": \"string\"\n}"
+        },
+        {
+          "id": "8e979b61-6e14-4604-bb9c-955a79d9dd41",
+          "name": "404 response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/products/:sku",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "products",
+                ":sku"
+              ],
+              "variable": [
+                {
+                  "key": "sku",
+                  "value": "string"
+                }
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "text",
+          "header": [],
+          "cookie": [],
+          "responseTime": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "name": "create Product",
+      "id": "e0be30b3-87ce-40ed-bfcc-c7eca422efaa",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"string\",\n  \"price\": 6974.700783183747,\n  \"sku\": \"string\",\n  \"category\": \"string\"\n}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "products"
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "7ffb340b-06e7-44e8-8bf4-0a51423c84e4",
+          "name": "201 response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"price\": 6974.700783183747,\n  \"sku\": \"string\",\n  \"category\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "products"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{\n  \"name\": \"string\",\n  \"price\": 9134.60157777771,\n  \"sku\": \"string\",\n  \"stock\": 4867,\n  \"category\": \"string\"\n}"
+        },
+        {
+          "id": "35b19a3c-09dd-42de-8b8a-93fb21694e19",
+          "name": "400 response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"price\": 6974.700783183747,\n  \"sku\": \"string\",\n  \"category\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "products"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "text",
+          "header": [],
+          "cookie": [],
+          "responseTime": null,
+          "body": null
+        },
+        {
+          "id": "61ce115d-ee94-4d52-94dc-e18ed47a0d25",
+          "name": "409 response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"price\": 6974.700783183747,\n  \"sku\": \"string\",\n  \"category\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "products"
+              ]
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "text",
+          "header": [],
+          "cookie": [],
+          "responseTime": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "name": "list Products",
+      "id": "1d84419d-ac82-4419-b66e-c4e688fa6ca2",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/products?category=string&inStock=string",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "products"
+          ],
+          "query": [
+            {
+              "key": "category",
+              "value": "string"
+            },
+            {
+              "key": "inStock",
+              "value": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "dcbb49af-dba9-4656-a00a-5079bf2d6445",
+          "name": "200 response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/products?category=string&inStock=string",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "string"
+                },
+                {
+                  "key": "inStock",
+                  "value": "string"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{\n  \"products\": [\n    {\n      \"name\": \"string\",\n      \"price\": 4117.283881083038,\n      \"sku\": \"string\",\n      \"stock\": 3518,\n      \"category\": \"string\"\n    },\n    {\n      \"name\": \"string\",\n      \"price\": 4799.7011489060105,\n      \"sku\": \"string\",\n      \"stock\": 2384,\n      \"category\": \"string\"\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "adjust Stock",
+      "id": "9ef2c98e-b097-4933-a856-db45667e6956",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"delta\": 6811,\n  \"reason\": \"restock\"\n}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/products/:sku/stock",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "products",
+            ":sku",
+            "stock"
+          ],
+          "variable": [
+            {
+              "id": "9a100eea-eec1-4e8a-a6aa-627e3ade90eb",
+              "key": "sku",
+              "value": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "c375f83b-c1a6-43e0-a0b9-ba37083e7e32",
+          "name": "200 response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"delta\": 6811,\n  \"reason\": \"restock\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/products/:sku/stock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "products",
+                ":sku",
+                "stock"
+              ],
+              "variable": [
+                {
+                  "key": "sku",
+                  "value": "string"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{\n  \"name\": \"string\",\n  \"price\": 9134.60157777771,\n  \"sku\": \"string\",\n  \"stock\": 4867,\n  \"category\": \"string\"\n}"
+        },
+        {
+          "id": "b94c8f78-a58e-4830-9e8a-40c9b8c2f2ba",
+          "name": "404 response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"delta\": 6811,\n  \"reason\": \"restock\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/products/:sku/stock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "products",
+                ":sku",
+                "stock"
+              ],
+              "variable": [
+                {
+                  "key": "sku",
+                  "value": "string"
+                }
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "text",
+          "header": [],
+          "cookie": [],
+          "responseTime": null,
+          "body": null
+        },
+        {
+          "id": "ef8b49a5-0258-4573-b8dd-ce2871e5bcb2",
+          "name": "409 response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"delta\": 6811,\n  \"reason\": \"restock\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/products/:sku/stock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "products",
+                ":sku",
+                "stock"
+              ],
+              "variable": [
+                {
+                  "key": "sku",
+                  "value": "string"
+                }
+              ]
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "text",
+          "header": [],
+          "cookie": [],
+          "responseTime": null,
+          "body": null
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "basePath",
+      "value": "dev"
+    },
+    {
+      "key": "baseUrl",
+      "value": "https://biqnqpg5lh.execute-api.us-east-1.amazonaws.com/{{basePath}}"
+    }
+  ]
+}
